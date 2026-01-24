@@ -1,3 +1,4 @@
+//브라우저에서만 동작하는 타입스크립트 옵션 파일
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
@@ -17,8 +18,8 @@
 
     /* Linting */
     "strict": true,
-    // "noUnusedLocals": true, <-- 실습을 위해 주석처리
-    // "noUnusedParameters": true, <-- 실습을 위해 주석처리
+    // "noUnusedLocals": true, <-- 실습을 위해 주석처리, 사용되지 않는 지역변수 에러처리
+    // "noUnusedParameters": true, <-- 실습을 위해 주석처리, 사용되지 않는 파라미터 인수 에러처리
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
