@@ -5,12 +5,20 @@ import { useState } from "react";
 import { useSignInWithPassword } from "@/hooks/mutations/use-sign-in-with-password.ts";
 import githubLogo from "@/assets/github-mark.svg";
 import { useSignInWithOAuth } from "@/hooks/mutations/use-sign-in-with-oauth.ts";
+import { toast } from "sonner";
 
 export default function SignInPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { mutate: signInWithPassword } = useSignInWithPassword();
+  const { mutate: signInWithPassword } = useSignInWithPassword({
+    onError: (error) => {
+      setPassword("");
+      toast.error(error.message, {
+        position: "top-center",
+      });
+    },
+  });
   const { mutate: signInWithOAuth } = useSignInWithOAuth();
 
   function handleSignInWithPasswordClick() {
