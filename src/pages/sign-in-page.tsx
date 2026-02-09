@@ -6,20 +6,32 @@ import { useSignInWithPassword } from "@/hooks/mutations/use-sign-in-with-passwo
 import githubLogo from "@/assets/github-mark.svg";
 import { useSignInWithOAuth } from "@/hooks/mutations/use-sign-in-with-oauth.ts";
 import { toast } from "sonner";
+import { generateErrorMessage } from "@/lib/error.ts";
 
 export default function SignInPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { mutate: signInWithPassword } = useSignInWithPassword({
-    onError: (error) => {
-      setPassword("");
-      toast.error(error.message, {
-        position: "top-center",
-      });
-    },
-  });
-  const { mutate: signInWithOAuth } = useSignInWithOAuth();
+  const { mutate: signInWithPassword, isPending: isSignInWithPasswordPending } =
+    useSignInWithPassword({
+      onError: (error) => {
+        setPassword("");
+
+        const message = generateErrorMessage(error);
+        toast.error(message, {
+          position: "top-center",
+        });
+      },
+    });
+  const { mutate: signInWithOAuth, isPending: isSignInWithOAuthPending } =
+    useSignInWithOAuth({
+      onError: (error) => {
+        const message = generateErrorMessage(error);
+        toast.error(message, {
+          position: "top-center",
+        });
+      },
+    });
 
   function handleSignInWithPasswordClick() {
     if (email.trim() === "") return;
@@ -32,11 +44,14 @@ export default function SignInPage() {
     signInWithOAuth("github");
   }
 
+  const isPending = isSignInWithPasswordPending || isSignInWithPasswordPending;
+
   return (
     <div className="flex flex-col gap-8">
       <div className="text-xl font-bold">로그인</div>
       <div className="flex flex-col gap-2">
         <Input
+          disabled={isPending}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="py-6"
@@ -44,6 +59,7 @@ export default function SignInPage() {
           placeholder="example@test.com"
         />
         <Input
+          disabled={isPending}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="py-6"
@@ -52,13 +68,18 @@ export default function SignInPage() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Button className="w-full" onClick={handleSignInWithPasswordClick}>
+        <Button
+          className="w-full"
+          onClick={handleSignInWithPasswordClick}
+          disabled={isPending}
+        >
           로그인
         </Button>
         <Button
           className="w-full"
           variant="outline"
           onClick={handleSignInWithGitHubClick}
+          disabled={isPending}
         >
           <img src={githubLogo} className="h-4 w-4" alt="github 로그인 버튼" />
           GitHub 계정으로 로그인
